@@ -1,0 +1,54 @@
+/* 사진과 첫 문장이 한 화면에 들어온다. */
+.photo {
+  overflow: hidden;
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100svh - var(--bar) - 170px);
+  min-height: 340px;
+  object-fit: cover;
+  object-position: 50% 88%;
+}
+.top {
+  display: grid;
+  gap: 24px 6vw;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  padding: clamp(32px, 3.4vw, 68px) var(--gutter) clamp(72px, 9vw, 180px);
+}
+.top h1 {
+  max-width: 9em;
+}
+.top p {
+  max-width: 34em;
+  padding-top: 0.4em;
+}
+.kinds {
+  padding: 0 var(--gutter) clamp(80px, 10vw, 200px);
+}
+.kinds dl > div {
+  display: grid;
+  align-items: baseline;
+  border-top: 1px solid var(--hair);
+  gap: 6px 6vw;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  padding: clamp(18px, 1.7vw, 34px) 0 clamp(20px, 2vw, 40px);
+}
+.kinds dt {
+  font-size: clamp(28px, 3.2vw, 60px);
+}
+
+@media (max-width: 800px) {
+  .photo img {
+    max-height: none;
+  }
+  .top,
+  .kinds dl > div {
+    display: block;
+  }
+  .top p,
+  .kinds dd {
+    margin-top: 10px;
+  }
+}

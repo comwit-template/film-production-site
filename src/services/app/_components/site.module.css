@@ -1,0 +1,258 @@
+/* 모든 고객 화면이 함께 쓰는 틀: 여백, 위 막대, 휴대폰의 아래 메뉴, 만든 사람, 맨 아래 정보. */
+.site {
+  --gutter: max(3.2vw, (100vw - 2000px) / 2);
+  --bar: 64px;
+  --dock: 0px;
+  /* 작업 이름 칸의 폭. 길이 눈금도 이만큼 오른쪽에서 시작한다. */
+  --names: clamp(270px, 21vw, 400px);
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+.site main {
+  flex: 1;
+}
+
+.header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  height: var(--bar);
+  align-items: center;
+  justify-content: space-between;
+  background: var(--paper);
+  padding: 0 var(--gutter);
+  transition: background 0.3s;
+}
+/* 홈에서는 첫 장면 위에 얹힌다. */
+.header[data-over] {
+  margin-bottom: calc(var(--bar) * -1);
+}
+.header[data-over='true'] {
+  background: transparent;
+}
+.brand {
+  font-family: var(--font-pan);
+  font-size: 22px;
+  font-stretch: 75%;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 44px;
+}
+.nav {
+  display: flex;
+  font-size: 15px;
+  font-weight: 500;
+  gap: 30px;
+}
+.nav a {
+  position: relative;
+  display: flex;
+  height: 44px;
+  align-items: center;
+  gap: 7px;
+}
+.nav a::before {
+  position: absolute;
+  height: 1px;
+  background: currentColor;
+  content: '';
+  inset: auto 0 10px;
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.nav a[aria-current='page']::before {
+  scale: 1;
+}
+@media (hover: hover) {
+  .nav a:hover::before {
+    scale: 1;
+  }
+}
+.short {
+  display: none;
+}
+.count {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-time);
+  font-size: 12px;
+  font-stretch: 75%;
+  gap: 5px;
+}
+.count::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dot);
+  content: '';
+}
+
+/* 담기 */
+.pick {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 500;
+  gap: 8px;
+  letter-spacing: -0.02em;
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    scale 0.2s;
+}
+.dot[data-on='true'] {
+  border-color: var(--dot);
+  background: var(--dot);
+}
+@media (hover: hover) {
+  .pick:hover .dot {
+    border-color: var(--dot);
+    scale: 1.25;
+  }
+}
+
+/* 만든 사람 */
+.credits {
+  background: var(--ink);
+  color: #fff;
+  padding: clamp(88px, 11vw, 220px) var(--gutter);
+}
+.credits dl {
+  display: grid;
+  font-size: clamp(17px, 1.5vw, 28px);
+  gap: 0.75em;
+  line-height: 1.4;
+}
+.credits dl > div {
+  display: grid;
+  gap: clamp(18px, 1.8vw, 36px);
+  grid-template-columns: 1fr 1fr;
+}
+.credits dt {
+  color: #98a1aa;
+  text-align: right;
+}
+.credits dd {
+  font-weight: 500;
+}
+
+/* 맨 아래 */
+.footer {
+  background: var(--ink);
+  color: #fff;
+  padding: clamp(72px, 8vw, 160px) var(--gutter) 36px;
+}
+.ask {
+  display: grid;
+  align-items: end;
+  gap: 28px 4vw;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.ask p {
+  margin-top: 0.8em;
+  color: #b9c1c9;
+}
+.info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  margin-top: clamp(72px, 9vw, 180px);
+  color: #98a1aa;
+  font-size: 14px;
+  gap: 20px 48px;
+  line-height: 1.7;
+}
+.info:first-child {
+  margin-top: 0;
+}
+.info .brand {
+  color: #fff;
+}
+.info address {
+  display: flex;
+  max-width: 780px;
+  flex-wrap: wrap;
+  font-style: normal;
+  gap: 2px 18px;
+}
+.info a:hover {
+  color: #fff;
+}
+.sample {
+  flex-basis: 100%;
+}
+
+@media (max-width: 800px) {
+  .site {
+    --bar: 52px;
+    --gutter: 18px;
+    --names: 0px;
+    --dock: calc(54px + env(safe-area-inset-bottom));
+    padding-bottom: var(--dock);
+  }
+  .header {
+    position: relative;
+  }
+  /* 휴대폰에서는 메뉴 넷이 언제나 엄지 자리에 있다. */
+  .nav {
+    position: fixed;
+    z-index: 10;
+    height: var(--dock);
+    border-top: 1px solid var(--hair);
+    background: var(--paper);
+    gap: 0;
+    inset: auto 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .nav a {
+    height: 100%;
+    flex: 1;
+    justify-content: center;
+    color: var(--mute);
+  }
+  .nav a[aria-current='page'] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .nav a::before {
+    inset: -1px calc(50% - 22px) auto;
+    transform-origin: center;
+  }
+  .long {
+    display: none;
+  }
+  .short {
+    display: inline;
+  }
+  .ask {
+    display: block;
+  }
+  .ask a {
+    margin-top: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site *,
+  .site *::before,
+  .site *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,165 @@
+/* 첫 장면. 화면 높이를 다 채우고 넘치는 폭만큼 옆으로 흐른다. */
+.scene {
+  /* 화면이 넓거나 낮아도 옆으로 움직일 자리를 남긴다. */
+  --room: 112cqw;
+  --take: var(--wide-take);
+  --ratio: var(--wide-ratio);
+  --base: var(--wide-base);
+  --size: var(--wide-size);
+  position: relative;
+  height: calc(100svh - var(--dock));
+  min-height: 420px;
+  background: #d6dbe1;
+  overflow: clip;
+}
+.frame {
+  position: absolute;
+  container-type: size;
+  inset: 0;
+}
+/* 장면의 높이와 위치. */
+.frame > * {
+  --h: max(100cqh, var(--room) / var(--ratio));
+  --top: calc((100cqh - var(--h)) * 0.6);
+}
+.track {
+  position: absolute;
+  top: var(--top);
+  left: 0;
+  width: calc(var(--h) * var(--ratio));
+  height: var(--h);
+  animation: pan var(--take) linear infinite;
+  will-change: transform;
+}
+.track img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+.rider {
+  position: absolute;
+  top: calc(var(--top) + var(--h) * (var(--base) - var(--size)));
+  left: 0;
+  width: auto;
+  height: calc(var(--h) * var(--size));
+  animation: ride var(--take) linear infinite;
+  will-change: transform;
+}
+/* 끝에 닿으면 눈처럼 하얗게 덮었다가 처음 장면으로 돌아온다. */
+.frame::after {
+  position: absolute;
+  background: #eef1f4;
+  content: '';
+  inset: 0;
+  opacity: 0;
+  animation: white var(--take) linear calc(var(--take) * 0.982) infinite;
+  pointer-events: none;
+}
+.scene[data-moving='false'] .track,
+.scene[data-moving='false'] .rider,
+.scene[data-moving='false'] .frame::after {
+  animation-play-state: paused;
+}
+@keyframes pan {
+  to {
+    transform: translate3d(calc(100cqw - 100%), 0, 0);
+  }
+}
+/* 트럭은 카메라보다 조금 빨라서 화면 안에서도 앞으로 나아간다. */
+@keyframes ride {
+  from {
+    transform: translate3d(25cqw, 0, 0);
+  }
+  to {
+    transform: translate3d(64cqw, 0, 0);
+  }
+}
+@keyframes white {
+  0% {
+    opacity: 0;
+  }
+  1.8% {
+    opacity: 1;
+  }
+  3.6%,
+  100% {
+    opacity: 0;
+  }
+}
+.slate {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  gap: 22px;
+  inset: auto var(--gutter) 14px;
+}
+.slate button {
+  min-height: 44px;
+  border-radius: 0;
+  font-family: var(--font-time);
+  font-size: 14px;
+  font-stretch: 75%;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.slate a,
+.slate > span {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  font-family: var(--font-pan);
+  font-size: 19px;
+  font-stretch: 75%;
+  font-weight: 500;
+}
+
+/* 실제 길이의 막대들 */
+.lengths {
+  padding: clamp(72px, 9vw, 180px) var(--gutter) clamp(72px, 8vw, 160px);
+}
+.lengths h2 {
+  max-width: 13em;
+}
+.bars {
+  display: grid;
+  margin: clamp(48px, 5.4vw, 108px) 0 clamp(36px, 3.6vw, 72px);
+  gap: 12px;
+}
+
+/* 촬영 현장 */
+.set img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.set > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 32px;
+  padding: clamp(32px, 3.4vw, 68px) var(--gutter) clamp(72px, 8vw, 160px);
+}
+
+@media (max-width: 800px) and (orientation: portrait) {
+  .scene {
+    --room: 130cqw;
+    --take: var(--tall-take);
+    --ratio: var(--tall-ratio);
+    --base: var(--tall-base);
+    --size: var(--tall-size);
+  }
+}
+@media (max-width: 800px) {
+  .slate {
+    bottom: 6px;
+    justify-content: space-between;
+  }
+  .slate button {
+    font-size: 13px;
+  }
+}

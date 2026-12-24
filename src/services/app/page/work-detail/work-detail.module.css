@@ -1,0 +1,226 @@
+/* 화면과 그 아래의 띠가 첫 화면에 함께 들어온다. */
+.screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  max-height: max(260px, calc(100svh - var(--bar) - var(--dock) - 178px));
+  background: var(--ink);
+  overflow: hidden;
+}
+.screen > * {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  inset: 0;
+}
+.screen > img {
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.screen > img[data-on='true'] {
+  opacity: 1;
+}
+.screen > video {
+  object-fit: contain;
+}
+.screen > .play {
+  width: auto;
+  height: 56px;
+  background: #fff;
+  border-radius: 0;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  gap: 10px;
+  inset: auto auto 24px var(--gutter);
+  padding: 0 24px 0 20px;
+}
+.play svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+.strip {
+  position: relative;
+  display: flex;
+  height: clamp(54px, 5vw, 96px);
+  background: var(--ink);
+  cursor: ew-resize;
+  gap: 2px;
+  padding-top: 2px;
+  touch-action: pan-y;
+}
+.strip button {
+  min-width: 0;
+  height: 100%;
+  flex-basis: 0;
+  border-radius: 0;
+  cursor: inherit;
+  opacity: 0.55;
+  overflow: hidden;
+  transition: opacity 0.25s;
+}
+.strip button[aria-pressed='true'] {
+  opacity: 1;
+}
+.strip button:active {
+  scale: 1;
+}
+.strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.strip::after {
+  position: absolute;
+  width: 2px;
+  background: var(--dot);
+  content: '';
+  inset: -6px auto -6px clamp(0px, calc(var(--at) * 100% - 1px), 100% - 2px);
+  pointer-events: none;
+}
+.clock {
+  display: grid;
+  align-items: baseline;
+  font-family: var(--font-time);
+  font-size: 13px;
+  font-stretch: 75%;
+  gap: 14px;
+  grid-template-columns: 3.2em 1fr auto;
+  padding: 14px var(--gutter) 0;
+}
+.clock b {
+  font-family: var(--font-pretendard), sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 28px 40px;
+  padding: clamp(28px, 2.6vw, 52px) var(--gutter) 0;
+}
+.title h1 {
+  font-family: var(--font-pan);
+  font-size: clamp(52px, 8.6vw, 172px);
+  font-stretch: 75%;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.96;
+}
+.title p {
+  margin-top: 0.7em;
+}
+.do {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.story {
+  display: grid;
+  align-items: start;
+  gap: 40px 4vw;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  padding: clamp(64px, 7vw, 140px) var(--gutter) clamp(72px, 8vw, 160px);
+}
+.story dl {
+  display: grid;
+  max-width: 340px;
+  font-size: 16px;
+}
+.story dl > div {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--hair);
+  padding: 13px 0;
+}
+.story dt {
+  color: var(--mute);
+}
+.story section {
+  max-width: 40em;
+}
+.story section h2:not(:first-child) {
+  margin-top: 2em;
+}
+.story section h2 + p {
+  margin-top: 0.7em;
+}
+.note {
+  margin-top: 36px;
+  color: var(--mute);
+  font-size: 15px;
+}
+/* 두 번째 장면은 왼쪽 끝에, 세 번째 장면은 오른쪽 끝에 붙인다. */
+.cuts {
+  display: grid;
+  gap: clamp(32px, 4vw, 80px);
+  padding-bottom: clamp(72px, 8vw, 160px);
+}
+.cuts figure {
+  width: 82%;
+}
+.cuts figure:nth-child(even) {
+  margin-left: auto;
+}
+.cuts img {
+  width: 100%;
+  height: auto;
+}
+.cuts figcaption {
+  display: flex;
+  align-items: baseline;
+  font-size: 14px;
+  gap: 14px;
+  padding: 12px var(--gutter) 0;
+}
+.cuts figure:nth-child(even) figcaption {
+  padding-left: 0;
+}
+.cuts figcaption span {
+  font-family: var(--font-time);
+  font-size: 13px;
+  font-stretch: 75%;
+}
+.next {
+  display: grid;
+  gap: clamp(20px, 2vw, 40px);
+  padding: clamp(56px, 6vw, 120px) var(--gutter) clamp(72px, 8vw, 160px);
+}
+.missing {
+  display: grid;
+  min-height: 90svh;
+  align-content: center;
+  gap: 32px;
+  justify-items: start;
+  padding: 0 var(--gutter);
+}
+
+@media (max-width: 800px) {
+  .do {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .do a {
+    flex: 1;
+  }
+  .story {
+    display: block;
+  }
+  .story dl {
+    max-width: none;
+    margin-bottom: 44px;
+  }
+  .cuts figure,
+  .cuts figure:nth-child(even) {
+    width: 100%;
+  }
+  .cuts figure:nth-child(even) figcaption {
+    padding-left: var(--gutter);
+  }
+}

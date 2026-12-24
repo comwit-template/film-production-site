@@ -1,0 +1,148 @@
+/* 왼쪽에 이름, 오른쪽에 막대. 막대가 놓이는 칸(--names 오른쪽)은 모든 줄과 길이 눈금이 같다. */
+.row {
+  --peek: clamp(260px, 25vw, 440px);
+  display: grid;
+  align-items: center;
+  grid-template-columns: var(--names) minmax(0, 1fr);
+}
+.head {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-right: clamp(20px, 2.4vw, 48px);
+}
+.head h3 {
+  font-family: var(--font-pan);
+  font-size: clamp(23px, 1.95vw, 38px);
+  font-stretch: 75%;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.head p {
+  display: flex;
+  align-items: baseline;
+  color: var(--mute);
+  font-size: 14px;
+  gap: 9px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.head b {
+  color: var(--ink);
+  font-family: var(--font-time);
+  font-size: 13px;
+  font-stretch: 75%;
+  font-weight: 400;
+}
+.head small {
+  font-size: 12px;
+}
+.pick {
+  grid-area: 1 / 2 / span 2;
+}
+
+/* 막대의 폭이 곧 영상의 길이다. */
+.bar {
+  position: relative;
+  width: max(12px, calc(var(--share) * 100%));
+  /* 일곱 편이 한 화면에 들어오는 높이. */
+  height: clamp(60px, min(6.2vw, (100svh - 256px) / 7 - 12px), 132px);
+}
+.film {
+  display: flex;
+  height: 100%;
+  container-type: inline-size;
+  gap: 2px;
+}
+.film span {
+  min-width: 0;
+  flex-basis: 0;
+  background: var(--shade);
+  overflow: hidden;
+  transition: opacity 0.25s;
+}
+.film img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* 아주 짧은 막대는 조각내지 않고 대표 장면 하나로 채운다. */
+@container (max-width: 190px) {
+  .film span + span {
+    display: none;
+  }
+}
+.bar[data-scrub='true'] .film span[data-on='false'] {
+  opacity: 0.45;
+}
+.bar[data-scrub='true']::after {
+  position: absolute;
+  width: 2px;
+  background: var(--dot);
+  content: '';
+  inset: -5px auto -5px calc(var(--at) * 100% - 1px);
+  pointer-events: none;
+}
+.peek {
+  position: absolute;
+  z-index: 5;
+  bottom: calc(100% + 12px);
+  left: clamp(0px, calc(var(--at) * 100% - var(--peek) / 2), max(0px, 100% - var(--peek)));
+  width: var(--peek);
+  background: var(--ink);
+  color: #fff;
+  pointer-events: none;
+}
+.peek img {
+  width: 100%;
+  height: auto;
+}
+.peek span {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-time);
+  font-size: 12px;
+  font-stretch: 75%;
+  padding: 8px 12px 9px;
+}
+.peek b {
+  font-family: var(--font-pretendard), sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@media (max-width: 800px) {
+  .row {
+    display: block;
+  }
+  .head {
+    height: 32px;
+    align-items: center;
+    gap: 0 9px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding: 0;
+  }
+  .head p {
+    font-size: 13px;
+    gap: 7px;
+    grid-column: 2;
+    grid-row: 1;
+    overflow: hidden;
+  }
+  .head small {
+    font-size: 11px;
+  }
+  .pick {
+    margin-block: -6px;
+    grid-area: 1 / 3;
+  }
+  .bar {
+    height: clamp(46px, 12.4vw, 96px);
+  }
+}
+@media (max-width: 370px) {
+  .head small {
+    display: none;
+  }
+}
