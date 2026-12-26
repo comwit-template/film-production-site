@@ -134,7 +134,7 @@ it('관리자에서 답을 고치면 고친 답만 받고, 이미 받은 문의�
     { budget: input.budget },
     { timing: input.timing },
   ])
-    await expect(inquiry.create({ ...input, ...changed, ...old }, [])).rejects.toThrow('바뀌었어요')
+    await expect(inquiry.create({ ...input, ...changed, ...old }, [])).rejects.toThrow('선택 항목이 바뀌었습니다.')
   await inquiry.create({ ...input, ...changed, company: '새 문의' }, [])
   const { items } = await adminInquiry.findAll({ status: null }, page)
   expect(items).toHaveLength(2)

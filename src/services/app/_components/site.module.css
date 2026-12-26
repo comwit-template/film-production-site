@@ -194,9 +194,6 @@
 .info a:hover {
   color: #fff;
 }
-.sample {
-  flex-basis: 100%;
-}
 
 @media (max-width: 800px) {
   .site {
@@ -221,8 +218,9 @@
     padding-bottom: env(safe-area-inset-bottom);
   }
   .nav a {
+    white-space: nowrap;
     height: 100%;
-    flex: 1;
+    flex: 1 0 auto;
     justify-content: center;
     color: var(--mute);
   }

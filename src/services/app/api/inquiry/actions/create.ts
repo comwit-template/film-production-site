@@ -23,7 +23,7 @@ async function _create(input: InquiryInput, photoTypes: UploadType[]): Promise<C
   const parsed = inquirySchema.safeParse(input)
   const types = z.array(uploadType).max(PHOTO_LIMIT).safeParse(photoTypes)
   if (!parsed.success || !types.success)
-    throw new ActionError('적은 내용을 다시 확인해 주세요.')
+    throw new ActionError('입력한 내용을 다시 확인해 주세요.')
 
   const since = new Date(Date.now() - HOUR)
   const [samePhone, all] = await Promise.all([
@@ -31,7 +31,7 @@ async function _create(input: InquiryInput, photoTypes: UploadType[]): Promise<C
     inquiryRepository.countSince(since),
   ])
   if (samePhone >= PER_PHONE || all >= PER_SITE)
-    throw new ActionError('지금은 문의를 더 받을 수 없어요. 전화로 문의해 주세요.')
+    throw new ActionError('지금은 문의를 더 받을 수 없습니다. 전화로 문의해 주세요.')
 
   // 관리자가 정한 답만 받는다. 답을 고친 사이에 열려 있던 화면이면 다시 고르게 한다.
   const site = await siteRepository.find()
@@ -44,7 +44,7 @@ async function _create(input: InquiryInput, photoTypes: UploadType[]): Promise<C
     !site.choices.budgets.includes(budget) ||
     !site.choices.timings.includes(timing)
   )
-    throw new ActionError('고를 수 있는 답이 바뀌었어요. 새로고침하고 다시 골라 주세요.')
+    throw new ActionError('선택 항목이 바뀌었습니다. 새로고침 후 다시 선택해 주세요.')
   // 담아 둔 사이에 숨기거나 지운 작업은 빼고, 제목과 길이는 지금 것으로 적는다.
   const seen = await Promise.all([...new Set(workIds)].map(workRepository.findById))
   const works = seen

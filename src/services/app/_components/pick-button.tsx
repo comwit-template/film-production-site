@@ -15,7 +15,7 @@ export function PickButton({ work, className }: { work: WorkView; className?: st
       variant="plain"
       size="none"
       aria-pressed={on}
-      aria-label={`${work.title} 문의에 담기`}
+      aria-label={`${work.title} ${on ? '문의에서 빼기' : '문의에 담기'}`}
       className={cn(styles.pick, className)}
       onClick={() => pick.actions.toggle(work)}
     >

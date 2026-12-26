@@ -13,8 +13,8 @@ export default function ProcessPage() {
         <h1 className="type-title">{process.title}</h1>
         <p className="type-body">{process.body}</p>
       </header>
-      <Weeks />
       {process.prices.length ? <Prices /> : null}
+      <Weeks />
     </div>
   )
 }

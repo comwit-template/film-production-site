@@ -25,10 +25,10 @@ export default function WorkDetail() {
     <article key={item.id}>
       <Stage work={item} />
       <Story work={item} />
-      <Credits title="만든 사람" people={item.credits} />
+      <Credits title="제작진" people={item.credits} />
       {next ? (
         <section className={styles.next}>
-          <h2 className="type-heading">다음 작업</h2>
+          <h2 className="type-heading">다음 작품</h2>
           <WorkBar work={next} longest={longest} />
         </section>
       ) : null}
@@ -39,7 +39,7 @@ export default function WorkDetail() {
 function WorkNotFound() {
   return (
     <div className={styles.missing}>
-      <h1 className="type-title">없는 작업이에요.</h1>
+      <h1 className="type-title">작품을 찾을 수 없습니다.</h1>
       <Link href="/works" className={frameButton({ tone: 'line' })}>
         {siteCopy.label.works} 보기
       </Link>

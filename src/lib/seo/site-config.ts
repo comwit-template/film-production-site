@@ -10,7 +10,7 @@ export const siteConfig = {
   /** Default title. */
   title: "Slow Pan 슬로우팬 | 영상 프로덕션",
   /** Default description for search results and OG. */
-  description: "브랜드 필름과 광고, 뮤직비디오를 찍습니다. 작업을 실제 길이로 보고 고르세요.",
+  description: "브랜드 필름과 광고, 뮤직비디오를 제작합니다. 종류와 길이별로 작품을 찾고 제작비와 예상 기간을 확인할 수 있습니다.",
   /** OG image path: public/og.png (recommended: 1200×630). */
   ogImage: "/og.png",
   /** Content language/region (e.g. ko_KR, en_US). */

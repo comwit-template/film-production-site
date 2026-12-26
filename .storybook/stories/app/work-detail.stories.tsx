@@ -8,7 +8,7 @@ const [first] = sampleData.works
 const at = (id: string) => ({ nextjs: { navigation: { pathname: `/works/${id}`, segments: [['id', id]] } } })
 const meta = {
   id: 'app-work-detail',
-  title: '사용자/작업 상세',
+  title: '사용자/작품 상세',
   component: Page,
   parameters: at(first.id),
 } satisfies Meta<typeof Page>

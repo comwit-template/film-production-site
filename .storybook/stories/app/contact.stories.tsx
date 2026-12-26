@@ -8,7 +8,7 @@ import { inquiry } from '../../mocks/api/app-inquiry'
 const [first] = sampleData.works
 const meta = {
   id: 'app-contact',
-  title: '사용자/촬영 문의',
+  title: '사용자/영상 제작 문의',
   component: Page,
   parameters: { nextjs: { navigation: { pathname: '/contact' } } },
 } satisfies Meta<typeof Page>
@@ -17,7 +17,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = { name: '기본' }
 export const FromWork: Story = {
-  name: '작업을 담아 왔을 때',
+  name: '작품을 담아 왔을 때',
   beforeEach: () => {
     const picks = sampleData.works.slice(0, 3).map(({ id, title, kind, seconds, cuts: [cut] }) => ({
       id, title, kind, seconds, image: cut.image.url, focus: cut.focus,
@@ -34,7 +34,7 @@ export const Missing: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(await canvas.findByRole('button', { name: siteCopy.form.submit }))
-    await expect(await canvas.findByText('찍고 싶은 영상을 골라 주세요.')).toBeVisible()
+    await expect(await canvas.findByText('영상 종류를 선택해 주세요.')).toBeVisible()
     await expect(inquiry.create).not.toHaveBeenCalled()
   },
 }

@@ -11,8 +11,8 @@ const line = (max: number) =>
     .string()
     .trim()
     .min(1, '비어 있는 칸이 있어요.')
-    .max(max, `${max}자까지 쓸 수 있어요.`)
-const optional = (max: number) => z.string().trim().max(max, `${max}자까지 쓸 수 있어요.`)
+    .max(max, `${max}자까지 입력할 수 있습니다.`)
+const optional = (max: number) => z.string().trim().max(max, `${max}자까지 입력할 수 있습니다.`)
 const link = z.string().max(500).regex(/^(https:\/\/|\/[^/])/, '사진 주소가 올바르지 않아요.')
 
 export const photoSchema = z.object({
@@ -55,7 +55,7 @@ export const siteContentSchema = z.object({
   hero: z.object({
     /** 장면 아래에 이름이 나오는 작업. 없으면 회사 이름이 나온다. */
     workId: workId.nullable(),
-    /** 장면을 지나 처음 만나는 한 문장. */
+    /** 첫 장면에 표시할 제작 분야. */
     line: line(80),
     /** 가로가 세로의 세 배 넘는 넓은 사진이면 오래 흐른다. */
     photo: photoSchema,
@@ -211,23 +211,23 @@ const answer = (message: string) => z.string().trim().min(1, message).max(16)
 export const inquirySchema = z.object({
   /** 마음에 들어 담은 작업. */
   workIds: z.array(workId).max(PICK_LIMIT),
-  kinds: z.array(z.string().trim().min(1).max(12)).min(1, '찍고 싶은 영상을 골라 주세요.').max(8),
+  kinds: z.array(z.string().trim().min(1).max(12)).min(1, '영상 종류를 선택해 주세요.').max(8),
   length: answer('길이를 골라 주세요.'),
   budget: answer('예산을 골라 주세요.'),
-  timing: answer('시기를 골라 주세요.'),
+  timing: answer('희망 납품 시기를 선택해 주세요.'),
   company: z
     .string()
     .trim()
     .min(1, '회사나 브랜드 이름을 적어 주세요.')
-    .max(40, '40자까지 쓸 수 있어요.'),
-  name: z.string().trim().min(1, '이름을 적어 주세요.').max(20, '20자까지 쓸 수 있어요.'),
+    .max(40, '40자까지 입력할 수 있습니다.'),
+  name: z.string().trim().min(1, '이름을 적어 주세요.').max(20, '20자까지 입력할 수 있습니다.'),
   phone: z
     .string()
     .transform(formatPhone)
     .pipe(z.string().regex(/^0\d{1,2}-\d{3,4}-\d{4}$/, '연락받을 번호를 확인해 주세요.')),
   email: z.union([z.literal(''), z.email('이메일 주소를 확인해 주세요.').max(100)]),
   note: optional(1000),
-  agreed: z.literal(true, '동의가 필요해요.'),
+  agreed: z.literal(true, '개인정보 수집 및 이용 동의가 필요합니다.'),
 })
 export type InquiryInput = z.infer<typeof inquirySchema>
 /** 문의에 적어 두는 작업. 나중에 작업을 고치거나 지워도 남는다. */

@@ -9,7 +9,7 @@ export function Prices() {
   const { process } = useContent()
   return (
     <section className={styles.prices}>
-      <h2 className="type-title">시작 가격</h2>
+      <h2 className="type-heading">제작비와 예상 기간</h2>
       <div>
         <dl>
           {process.prices.map(({ title, price, period }) => (

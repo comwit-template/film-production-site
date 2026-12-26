@@ -99,7 +99,7 @@ export function HeroSection({ hero, onChange }: { hero: Hero; onChange(change: P
             </SelectContent>
           </Select>
         </TextField>
-        <TextField label="그 아래의 한 문장" required>
+        <TextField label="첫 장면에 표시할 제작 분야" required>
           <Input
             value={hero.line}
             maxLength={80}

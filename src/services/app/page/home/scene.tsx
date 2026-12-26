@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
 import { Button } from '@/lib/components/ui/button'
-import { formatTimecode, homeWorks } from '@/lib/site'
-import { useContent } from '@/services/app/_components'
+import { formatLength, formatTimecode, homeWorks, siteCopy } from '@/lib/site'
+import { frameButton, useContent } from '@/services/app/_components'
 import { useWork } from '@/services/app/state/work'
 import styles from './home.module.css'
 
@@ -60,9 +60,6 @@ export function Scene() {
 
   return (
     <section className={styles.scene} style={values} data-moving={moving}>
-      <h1 className="sr-only">
-        {company.name}. {hero.line}
-      </h1>
       <div className={styles.frame}>
         <div ref={track} className={styles.track}>
           <picture>
@@ -85,6 +82,10 @@ export function Scene() {
           />
         ) : null}
       </div>
+      <div className={styles.intro}>
+        <h1>{hero.line}</h1>
+        <Link href="/contact" className={frameButton()}>{siteCopy.label.contact}</Link>
+      </div>
       <div className={styles.slate}>
         <Button
           variant="plain"
@@ -94,7 +95,12 @@ export function Scene() {
         >
           <time ref={time}>{formatTimecode(0)}</time>
         </Button>
-        {film ? <Link href={`/works/${film.id}`}>{film.title}</Link> : <span>{company.name}</span>}
+        {film ? (
+          <Link href={`/works/${film.id}`}>
+            {film.title}
+            <span>{film.kind} · {formatLength(film.seconds)}</span>
+          </Link>
+        ) : <span>{company.name}</span>}
       </div>
     </section>
   )

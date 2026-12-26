@@ -151,11 +151,6 @@
 .story section h2 + p {
   margin-top: 0.7em;
 }
-.note {
-  margin-top: 36px;
-  color: var(--mute);
-  font-size: 15px;
-}
 /* 두 번째 장면은 왼쪽 끝에, 세 번째 장면은 오른쪽 끝에 붙인다. */
 .cuts {
   display: grid;

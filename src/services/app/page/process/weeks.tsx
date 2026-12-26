@@ -16,6 +16,7 @@ export function Weeks() {
   const marks = Array.from({ length: Math.floor(total / every) }, (_, i) => (i + 1) * every)
   return (
     <div className={styles.weeks}>
+      <h2 className="type-heading">제작 절차 · {total}주 일정 예시</h2>
       <div className={styles.rail} aria-hidden="true">
         {marks.map((week) => (
           <span key={week} style={{ left: `${(week / total) * 100}%` }}>
@@ -45,9 +46,9 @@ export function Weeks() {
                 ) : null}
               </div>
               <div className={styles.step}>
-                <h2>
+                <h3>
                   {title} <span>{inWords(weeks)}</span>
-                </h2>
+                </h3>
                 <p>{body}</p>
               </div>
             </li>

@@ -92,7 +92,7 @@ export function LengthRange({
             key={which}
             role="slider"
             tabIndex={0}
-            aria-label={which === 'from' ? '이보다 긴 작업' : '이보다 짧은 작업'}
+            aria-label={which === 'from' ? '최소 영상 길이' : '최대 영상 길이'}
             aria-valuemin={0}
             aria-valuemax={longest}
             aria-valuenow={which === 'from' ? from : end}

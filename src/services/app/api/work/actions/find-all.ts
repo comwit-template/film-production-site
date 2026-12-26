@@ -8,7 +8,7 @@ import type { WorkList } from '../types'
 
 async function _findAll(input: WorkQuery): Promise<WorkList> {
   const parsed = workQuery.safeParse(input)
-  if (!parsed.success) throw new ActionError('작업을 찾지 못했어요.')
+  if (!parsed.success) throw new ActionError('작품을 찾을 수 없습니다.')
   const found = await workRepository.findPublished(parsed.data)
   return { ...found, items: found.items.map(presentWork) }
 }

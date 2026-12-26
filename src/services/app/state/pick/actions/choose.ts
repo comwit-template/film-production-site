@@ -45,7 +45,7 @@ export const chooseActions = action<PickActions>(({ state }) => {
       const { items } = this.model
       if (items.some((item) => item.id === id)) return this.remove(id)
       if (items.length >= PICK_LIMIT) {
-        toast.error(`작업은 ${PICK_LIMIT}편까지 담을 수 있어요.`)
+        toast.error(`작품은 ${PICK_LIMIT}편까지 담을 수 있습니다.`)
         return
       }
       const image = first.image.thumb ?? first.image.url

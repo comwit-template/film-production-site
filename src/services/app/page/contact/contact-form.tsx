@@ -174,7 +174,7 @@ export function ContactForm() {
             }}
             className="size-6 rounded-none border-ink bg-white"
           />
-          {consent.label}
+          {sampleSite ? '개인정보 수집·이용 동의 (체험용)' : consent.label}
         </label>
         {errors.agreed ? (
           <p role="alert" className="mt-1 text-[15px] font-semibold text-destructive-strong">
@@ -189,7 +189,7 @@ export function ContactForm() {
             </div>
           ))}
         </dl>
-        <p className="mt-2 text-[15px] text-mute">{consent.note}</p>
+        {!sampleSite ? <p className="mt-2 text-[15px] text-mute">{consent.note}</p> : null}
       </div>
 
       <div>
@@ -200,7 +200,7 @@ export function ContactForm() {
         ) : null}
         {sampleSite ? (
           <p className="mb-4 text-[16px] font-semibold">
-            견본 사이트예요. 문의는 이 브라우저에만 남고 실제로 접수되지 않아요.
+            작성 내용은 이 브라우저에만 저장합니다. 사진은 업로드하지 않으며 문의도 접수하지 않습니다.
           </p>
         ) : null}
         <Button
@@ -210,7 +210,9 @@ export function ContactForm() {
           disabled={inquiry.isSending}
           className={cn(frameButton(), 'h-15 w-full text-[18px]')}
         >
-          {inquiry.isSending ? '보내는 중…' : form.submit}
+          {sampleSite
+            ? inquiry.isSending ? '확인 중…' : '작성 내용 확인'
+            : inquiry.isSending ? '보내는 중…' : form.submit}
         </Button>
       </div>
     </form>

@@ -10,7 +10,7 @@ const [shortest] = byLength
 const longest = byLength.at(-1)!
 const meta = {
   id: 'app-works',
-  title: '사용자/작업',
+  title: '사용자/작품',
   component: WorksPage,
   parameters: { nextjs: { navigation: { pathname: '/works' } } },
 } satisfies Meta<typeof WorksPage>
@@ -22,7 +22,7 @@ export const Short: Story = {
   name: '짧은 것만',
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    const handle = await canvas.findByRole('slider', { name: '이보다 짧은 작업' })
+    const handle = await canvas.findByRole('slider', { name: '최대 영상 길이' })
     handle.focus()
     await userEvent.keyboard('{PageDown}'.repeat(Math.ceil(longest.seconds / 30) - 1))
     await waitFor(() => expect(canvas.queryByRole('link', { name: longest.title })).toBeNull())
@@ -30,12 +30,12 @@ export const Short: Story = {
   },
 }
 export const Picked: Story = {
-  name: '작업을 담았을 때',
+  name: '작품을 담았을 때',
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const button = await canvas.findByRole('button', { name: `${shortest.title} 문의에 담기` })
     if (button.getAttribute('aria-pressed') === 'false') await userEvent.click(button)
-    await expect(await canvas.findByText('담음')).toBeVisible()
+    await expect(await canvas.findByText('빼기')).toBeVisible()
   },
 }
 export const Loading: Story = {
@@ -45,7 +45,7 @@ export const Loading: Story = {
   },
 }
 export const Empty: Story = {
-  name: '작업 없음',
+  name: '작품 없음',
   beforeEach: () => {
     work.findAll.mockImplementation(async (query) => ({
       ...query, ...anyWork, items: [], total: 0, totalPages: 0, longest: 0, kinds: [],

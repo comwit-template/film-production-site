@@ -21,7 +21,7 @@ import { useAdminWork } from '@/services/admin/state/work'
 import { CutList } from './cut-list'
 
 type Draft = Omit<WorkInput, 'seconds'> & { seconds: number | null }
-const { fictional, fictionalNote, making, story } = siteCopy.work
+const { fictional, making, story } = siteCopy.work
 const EMPTY: Draft = {
   title: '',
   kind: '',
@@ -151,7 +151,7 @@ export function WorkForm({ work }: { work: WorkView | null }) {
           <span>
             {fictional}이라고 적기
             <span className="mt-1 block font-normal text-muted-foreground">
-              켜 두면 “{fictionalNote}”라고 보여요. 실제 작업이면 꺼 주세요.
+              목록과 상세에 “{fictional}”을 표시합니다. 실제 제작한 작품은 표시를 꺼 주세요.
             </span>
           </span>
           <Switch

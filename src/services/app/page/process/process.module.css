@@ -17,6 +17,7 @@
 }
 .rail {
   position: relative;
+  margin-top: 22px;
   height: 30px;
   border-bottom: 1px solid #0c0e1133;
   font-size: 13px;
@@ -65,12 +66,12 @@
 .step {
   max-width: clamp(280px, 27vw, 480px);
 }
-.step h2 {
+.step h3 {
   font-size: clamp(19px, 1.5vw, 28px);
   font-weight: 600;
   letter-spacing: -0.035em;
 }
-.step h2 span {
+.step h3 span {
   margin-left: 6px;
   color: var(--mute);
   font-size: 14px;
@@ -86,7 +87,7 @@
   display: grid;
   gap: 32px 4vw;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
-  margin-top: clamp(80px, 10vw, 200px);
+  margin-top: clamp(36px, 4vw, 80px);
 }
 .prices dl {
   margin-bottom: 36px;

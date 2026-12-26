@@ -74,7 +74,7 @@ export default function WorksPage() {
         </ul>
       ) : (
         <div className={styles.empty}>
-          <p className="type-heading">{chosen ? '여기에 맞는 작업은 아직 없어요.' : '곧 작업을 올릴게요.'}</p>
+          <p className="type-heading">{chosen ? '조건에 맞는 작품이 없습니다.' : '공개한 작품이 없습니다.'}</p>
           {chosen ? (
             <Button
               variant="plain"

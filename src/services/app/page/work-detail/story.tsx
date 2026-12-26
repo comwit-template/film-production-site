@@ -26,7 +26,7 @@ export function Story({ work }: { work: WorkView }) {
         <dl>
           <div>
             <dt>종류</dt>
-            <dd>{work.kind}</dd>
+            <dd>{work.kind}{work.fictional ? ' · ' + words.fictional : null}</dd>
           </div>
           <div>
             <dt>길이</dt>
@@ -34,7 +34,7 @@ export function Story({ work }: { work: WorkView }) {
           </div>
           {work.period ? (
             <div>
-              <dt>만든 기간</dt>
+              <dt>{work.fictional ? '계획 기간' : '제작 기간'}</dt>
               <dd>{work.period}</dd>
             </div>
           ) : null}
@@ -44,7 +44,6 @@ export function Story({ work }: { work: WorkView }) {
           <p className="type-body">{work.story}</p>
           <h2 className="type-heading">{words.making}</h2>
           <p className="type-body">{work.making}</p>
-          {work.fictional ? <p className={styles.note}>{words.fictionalNote}</p> : null}
         </section>
       </div>
       <div className={styles.cuts}>

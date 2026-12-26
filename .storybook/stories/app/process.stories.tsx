@@ -3,7 +3,7 @@ import Page from '../../../src/services/app/page/process'
 
 const meta = {
   id: 'app-process',
-  title: '사용자/만드는 순서',
+  title: '사용자/제작비·절차',
   component: Page,
   parameters: { nextjs: { navigation: { pathname: '/process' } } },
 } satisfies Meta<typeof Page>
